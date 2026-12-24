@@ -1,0 +1,52 @@
+# Execution commands
+
+Run the desired commands from the repository root after preparing the input files and installing the dependencies. Each command is intended for a fresh process. For a full workflow use this order with a clean private working directory.
+
+```bash
+mkdir -p work/outputs/project314_revision work/figures
+Rscript scripts/01_data_preparation/01_initial_cohort_mapping.R
+Rscript scripts/02_quality_control/01_csf_baseline.R
+Rscript scripts/02_quality_control/02_curated_genetic_mapping.R
+Rscript scripts/02_quality_control/03_plasma_baseline.R
+Rscript scripts/03_differential_abundance/01_csf_core_contrasts.R
+Rscript scripts/03_differential_abundance/02_csf_g2019s_vs_controls.R
+Rscript scripts/03_differential_abundance/03_csf_sporadic_vs_controls.R
+Rscript scripts/05_pathway_enrichment/01_csf_gsea.R
+Rscript scripts/03_differential_abundance/04_csf_gba_contrasts.R
+Rscript scripts/03_differential_abundance/05_plasma_primary.R
+Rscript scripts/03_differential_abundance/06_plasma_remaining.R
+Rscript scripts/03_differential_abundance/07_complete_gba_matrix.R
+Rscript scripts/05_pathway_enrichment/02_plasma_gsea_corrected.R
+Rscript scripts/04_sensitivity_analyses/01_csf_duration_ledd.R
+Rscript scripts/04_sensitivity_analyses/02_csf_saa_status.R
+Rscript scripts/04_sensitivity_analyses/03_csf_recruitment_site.R
+Rscript scripts/04_sensitivity_analyses/04_csf_saa_positive_exclusion.R
+Rscript scripts/04_sensitivity_analyses/05_nmc_dat_status.R
+Rscript scripts/06_longitudinal_analyses/01_longitudinal_values.R
+Rscript scripts/06_longitudinal_analyses/02_four_year_trajectories.R
+Rscript scripts/06_longitudinal_analyses/03_year4_sensitivity.R
+Rscript scripts/07_clinical_imaging_associations/01_csf_treatment_duration.R
+Rscript scripts/07_clinical_imaging_associations/02_plasma_treatment_duration.R
+Rscript scripts/07_clinical_imaging_associations/03_clinical_imaging.R
+Rscript scripts/07_clinical_imaging_associations/04_datscan_ledd_sensitivity.R
+Rscript scripts/08_BMP_associations/01_bmp_associations.R
+python scripts/09_machine_learning/PROJECT314_CSF_PLASMA_FULL_PROTEOME_FIXED30_ML.py
+Rscript scripts/10_cross_fluid_analyses/01_matched_concordance.R
+Rscript scripts/10_cross_fluid_analyses/02_prioritized_nine_input.R
+Rscript scripts/10_cross_fluid_analyses/03_prioritized_eleven_correlations.R
+Rscript scripts/12_supplementary_tables/01_reviewer_aggregate_tables.R
+python scripts/12_supplementary_tables/02_prepare_base_tables.py
+python scripts/12_supplementary_tables/03_prepare_revised_tables.py
+python scripts/12_supplementary_tables/04_export_revised_workbook.py
+Rscript scripts/12_supplementary_tables/05_table1_descriptives.R
+python scripts/11_figures/01_main_volcanoes.py
+python scripts/11_figures/02_robustness_forest.py
+Rscript scripts/11_figures/03_group_patterns.R
+Rscript scripts/11_figures/04_longitudinal_trajectories.R
+Rscript scripts/11_figures/05_supplementary_1_2_4AB_6.R
+Rscript scripts/11_figures/06_supplementary_3_gba.R
+Rscript scripts/11_figures/07_supplementary_4C_bmp.R
+python scripts/11_figures/08_supplementary_5_ml_curves.py
+```
+
+The figure scripts read the assembled workbook or locked aggregate result files. If these outputs already exist, resume at the relevant figure-producing step. Figure 4 reconstructs the same fitted trajectories for display. Supplementary Figure 5 reconstructs repeat-specific held-out predictions with the fixed-30 model, which is computationally intensive.

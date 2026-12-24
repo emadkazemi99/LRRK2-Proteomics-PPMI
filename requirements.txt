@@ -1,0 +1,10 @@
+# Python 3.9.13 was used for the manuscript's machine-learning analyses.
+# Versions below are from the locally available environment during repository preparation.
+numpy==1.26.4
+pandas==2.2.3
+pyarrow==17.0.0
+scipy==1.13.1
+scikit-learn==1.5.2
+matplotlib==3.9.1.post1
+openpyxl==3.1.5
+XlsxWriter
